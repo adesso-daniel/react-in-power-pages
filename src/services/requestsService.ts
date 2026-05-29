@@ -1,12 +1,10 @@
-import type { IApiResponse } from "../dto/apiResponse"
-import type { pos_Request } from "../dto/request"
+import type { IApiResponse } from "../dto/apiResponse";
 
-const PORTAL_URI = "https://lpdemo.powerappsportals.com"
-
-export async function get(): Promise<IApiResponse<pos_Request>> {
-    const response = await fetch(PORTAL_URI + "/_api/pos_requests")
-    if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`)
+export async function get<T>(pages: Pages | null, entityType: string, options: string): Promise<IApiResponse<T>> {
+    if (!pages?.webAPI) {
+        throw new Error("Pages not initialized yet");
     }
-    return response.json()
+    console.log(`getting ${entityType}${options}`);
+    const result = await pages.webAPI.retrieveMultipleRecords(entityType, options);
+    return result as unknown as IApiResponse<T>;
 }
