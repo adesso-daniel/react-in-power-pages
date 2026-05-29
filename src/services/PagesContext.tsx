@@ -3,11 +3,13 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 interface PagesContextValue {
     pages: Pages | null;
     ready: boolean;
+    user: User | null;
 }
 
 const PagesContext = createContext<PagesContextValue>({
     pages: null,
     ready: false,
+    user: null,
 });
 
 export function usePages(): PagesContextValue {
@@ -34,7 +36,7 @@ export function PagesProvider({ children }: PagesProviderProps) {
     }, []);
 
     return (
-        <PagesContext.Provider value={{ pages, ready }}>
+        <PagesContext.Provider value={{ pages, ready, user: Microsoft.Dynamic365.Portal.User }}>
             {children}
         </PagesContext.Provider>
     );

@@ -6,7 +6,7 @@ import type { IApiResponse } from './dto/apiResponse';
 import type { pos_Request } from './dto/request';
 
 function App() {
-  const { pages, ready } = usePages();
+  const { pages, ready, user } = usePages();
   const [count, setCount] = useState(0)
   const [requests, setRequests] = useState<IApiResponse<pos_Request> | null>(null);
   const [loading, setLoading] = useState(false);
@@ -29,10 +29,7 @@ function App() {
     <>
       <section id="center">
         <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
+          <p>Hello {user?.firstName} {user?.lastName}!</p>
         </div>
 
         <div style={{ marginBottom: '1rem' }}>
